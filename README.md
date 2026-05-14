@@ -1,80 +1,76 @@
 #  Linux Troubleshooting Playbook
 
-A practical, scenario-based Linux troubleshooting guide designed for **SysAdmins, DevOps engineers, and beginners** who want to debug real-world issues — not just memorize commands.
+Практическое руководство по диагностике и устранению неисправностей в Linux, основанное на реальных сценариях. Проект предназначен для **системных администраторов, DevOps-инженеров и начинающих специалистов**, которые хотят учиться решать реальные проблемы, а не просто запоминать команды.
 
 ---
 
-##  What is this?
+## Что это?
 
-This repository is not just a list of commands.
+Этот репозиторий — не просто список команд.
 
-It is a **structured troubleshooting system**:
+Это **структурированная система troubleshooting**:
 
->  Symptom → Diagnosis → Fix → Verification → Prevention
+> Симптом → Диагностика → Исправление → Проверка → Предотвращение
 
-You will learn how to **think like an engineer**, not just copy-paste commands.
-
----
-
-##  Who is this for?
-
-*  Beginners learning Linux
-*  Junior SysAdmins / DevOps
-*  Anyone preparing for real production incidents
+Проект помогает научиться **думать как инженер**, а не просто копировать готовые команды.
 
 ---
 
-##  Project Structure
+## Для кого этот проект?
 
-```
+* Начинающие, изучающие Linux
+* Junior SysAdmins / DevOps инженеры
+* Все, кто готовится к работе с реальными production-инцидентами
+
+---
+
+## Структура проекта
+
 linux-troubleshooting/
 │
-├── scenarios/          # Real-world problems
-├── commands/           # Useful commands explained
-├── tools/              # Diagnostic scripts
-├── labs/               # Broken environments (optional)
+├── scenarios/          # Реальные сценарии проблем
+├── commands/           # Полезные команды с объяснениями
+├── tools/              # Скрипты для диагностики
+├── labs/               # Сломанные окружения 
 └── README.md
-```
 
 ---
 
-##  How to Use
+## Как использовать
 
-1. Pick a **problem scenario**
-2. Follow:
+1. Выберите **сценарий проблемы**
+2. Следуйте этапам:
+   * Симптомы
+   * Шаги диагностики
+   * Исправление
+   * Проверка
+3. Воспроизведите проблему в лабораторной среде
 
-   * Symptoms
-   * Diagnosis steps
-   * Fix
-   * Verification
-3. (Optional) Reproduce issue in lab
-
----
-
-##  Troubleshooting Flow
-
-```
-1. Identify symptom
-2. Check logs
-3. Verify services
-4. Check network
-5. Identify root cause
-6. Apply fix
-7. Verify
-```
 
 ---
 
-##  Example Scenario
+## Процесс troubleshooting
 
-###  Problem: Nginx returns 502 Bad Gateway
+1. Определить симптом
+2. Проверить логи
+3. Проверить сервисы
+4. Проверить сеть
+5. Найти корневую причину
+6. Применить исправление
+7. Выполнить проверку
 
-**Symptoms:**
+---
 
-* Website not loading
-* 502 error
+## Пример сценария
 
-**Diagnosis:**
+### Проблема: Nginx возвращает ошибку 502 Bad Gateway
+
+**Симптомы:**
+
+* Сайт не загружается
+* Ошибка 502
+
+**Диагностика:**
 
 ```bash
 systemctl status nginx
@@ -82,12 +78,13 @@ journalctl -u nginx
 curl localhost:3000
 ```
 
-**Fix:**
+**Исправление:**
 
-* Start backend service
-* Fix upstream config
+* Запустить backend-сервис
+* Исправить конфигурацию upstream в Nginx
 
-**Verification:**
+
+**Проверка:**
 
 ```bash
 curl -I localhost
@@ -95,9 +92,9 @@ curl -I localhost
 
 ---
 
-##  Built-in Tools
+## Встроенные инструменты
 
-Run quick system diagnostics:
+Быстрая диагностика системы:
 
 ```bash
 bash tools/quick-diagnose.sh
@@ -105,9 +102,9 @@ bash tools/quick-diagnose.sh
 
 ---
 
-##  Lab Mode (optional)
+## Режим лаборатории
 
-Simulate real issues:
+Симуляция реальных проблем:
 
 ```bash
 docker-compose up broken-nginx
@@ -115,33 +112,34 @@ docker-compose up broken-nginx
 
 ---
 
-##  Skill Levels
+## Уровни навыков
 
-*  Beginner — basic commands
-*  Intermediate — services & logs
-*  Advanced — deep debugging (strace, tcpdump)
+* Начинающий — базовые команды Linux
+* Средний — работа с сервисами и логами
+* Продвинутый — глубокая диагностика (strace, tcpdump)
 
----
-
-##  Philosophy
-
-This project focuses on:
-
-* Root Cause Analysis
-* Real-world debugging
-* Structured thinking
-* Production-like issues
 
 ---
 
-##  Contributing
+## Философия проекта
 
-Feel free to:
+Этот проект фокусируется на:
 
-* Add new scenarios
-* Improve fixes
-* Share real incidents
+* Анализе первопричин (Root Cause Analysis)
+* Реальной отладке проблем
+* Структурированном мышлении
+* Инцидентах, приближенных к production-среде
 
 ---
 
-##  Star this repo if it helped you
+## Как внести вклад
+
+Вы можете:
+
+* Добавлять новые сценарии
+* Улучшать существующие решения
+* Делиться реальными инцидентами из практики
+
+---
+
+##  Поставьте звезду этому репозиторию, если он был вам полезен
